@@ -19,6 +19,7 @@ repository is upstream.
 | csCMake presets: the fork built with the csCMake presets on every platform | `CMakePresets.json`, `csCMakeProjectSetup.json` | Built with the csCMake presets; macOS 13.3 for the floating-point `std::to_chars` |
 | Debug libraries with the d postfix | `CMakeLists.txt` | Debug and Release in one install prefix, as the other libraries |
 | zstd and libdwarf found next to the installed package | `cmake/Findzstd.cmake`, `cmake/in/cpptrace-config-cmake.in` | Consumers find the zstd / libdwarf installed with cpptrace (workaround, see the commit) |
+| The zstd of third_party_base_libs, no download | `csCMakeProjectSetup.json`, `cmake/in/cpptrace-config-cmake.in` | One zstd: the package of third_party_base_libs instead of a copy downloaded at configure and installed inside cpptrace |
 | cscosine/: where the fork comes from | `cscosine/README.md`, `CHANGELOG.md` | Where the fork comes from, what we change, why |
 
 Upstream's `.github/` stays as it is: GitHub Actions is disabled on this repository.

@@ -4,6 +4,17 @@
 # Dependencies
 if(@CPPTRACE_GET_SYMBOLS_WITH_LIBDWARF@)
   include(CMakeFindDependencyMacro)
+  set(CPPTRACE_PREFIX_PATH_SAVED "${CMAKE_PREFIX_PATH}")
+  if(@CPPTRACE_USE_EXTERNAL_ZSTD@)
+    # zstd is a CMake package of its own (third_party_base_libs): found by its config, then its install prefix is a
+    # search path for the Findzstd modules below (cpptrace's and libdwarf's look for zstd.h and the library)
+    find_dependency(zstd CONFIG)
+    cmake_path(GET zstd_DIR PARENT_PATH CPPTRACE_ZSTD_PREFIX)
+    cmake_path(GET CPPTRACE_ZSTD_PREFIX PARENT_PATH CPPTRACE_ZSTD_PREFIX)
+    cmake_path(GET CPPTRACE_ZSTD_PREFIX PARENT_PATH CPPTRACE_ZSTD_PREFIX)
+    list(APPEND CMAKE_PREFIX_PATH "${CPPTRACE_ZSTD_PREFIX}")
+    unset(CPPTRACE_ZSTD_PREFIX)
+  endif()
   # we don't go the Findzstd.cmake route on vcpkg
   if(@CPPTRACE_VCPKG@)
     find_dependency(zstd CONFIG REQUIRED)
@@ -24,6 +35,8 @@ if(@CPPTRACE_GET_SYMBOLS_WITH_LIBDWARF@)
     set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH_OLD}")
     unset(CMAKE_PREFIX_PATH_OLD)
   endif()
+  set(CMAKE_PREFIX_PATH "${CPPTRACE_PREFIX_PATH_SAVED}")
+  unset(CPPTRACE_PREFIX_PATH_SAVED)
 endif()
 
 # We cannot modify an existing IMPORT target

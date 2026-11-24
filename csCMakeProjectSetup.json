@@ -13,6 +13,9 @@
                 "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}",
                 "CSCMAKE_ROOT": "$env{CSCMAKE_WORKSPACE_ROOT}/csCMake",
                 "CSCMAKE_BUILD_SUB_DIR": "$env{CSCMAKE_CSV1_SUB_DIR}"
+            },
+            "cacheVariables": {
+                "CPPTRACE_USE_EXTERNAL_ZSTD": "ON"
             }
         },
         {

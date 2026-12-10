@@ -1,8 +1,8 @@
 {
     "version": 10,
-    "$comment": "csCMake presets, sibling layout (presets/layout/sibling.json), plus the macOS values of this library (it does not use csCMake): the oldest macOS its binaries run on, and the csCMake script that records it in the installed package for the consumers (docs/user/presets.md of csCMake, 'Values of a project without csCMake')",
+    "$comment": "csCMake presets, src layout (presets/layout/src.json), plus the macOS values of this library (it does not use csCMake): the oldest macOS its binaries run on, and the csCMake script that records it in the installed package for the consumers (docs/user/presets.md of csCMake, 'Values of a project without csCMake')",
     "include": [
-        "${sourceParentDir}/csCMake/presets/csCMakeProjectSetup-common.json"
+        "${sourceParentDir}/../csCMake/presets/csCMakeProjectSetup-common.json"
     ],
     "configurePresets": [
         {
@@ -10,7 +10,7 @@
             "hidden": true,
             "inherits": "cscmake-common-project-setup",
             "environment": {
-                "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}",
+                "CSCMAKE_WORKSPACE_ROOT": "${sourceParentDir}/..",
                 "CSCMAKE_ROOT": "$env{CSCMAKE_WORKSPACE_ROOT}/csCMake",
                 "CSCMAKE_BUILD_SUB_DIR": "$env{CSCMAKE_CSV1_SUB_DIR}"
             },
